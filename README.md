@@ -134,6 +134,7 @@ npm run deploy     # 构建并发布到 GitHub Pages 的 gh-pages 分支
 
 - 带有完整的 Web App Manifest、192/512 图标、Apple Touch Icon 与独立的横屏安装体验。
 - Service Worker 预缓存页面、字体、图标和全部游戏资源；首次加载完成后可离线启动。
+- 字体按当前界面用字子集化，从约 959 KB 降到约 18 KB，避免国内访问 GitHub Pages 时首屏长时间等待字体。
 - 运行在手机的 standalone 模式时隐藏安装提示；浏览器不支持全屏 API 时自动隐藏全屏按钮。
 - 短屏手机横屏时，界面字号下限提升到 12px，触屏快捷按钮至少 36px，避免原来的 8–9px 小字。
 - 地址栏、下拉刷新、长按菜单、双击缩放和双指缩放均做了收敛处理。
@@ -202,6 +203,7 @@ docs/qr-code.png               在线游玩二维码
 - 支持键盘完整操作、鼠标点击、标准手柄（含菜单确认/暂停）和触屏方向键 + 射击/跳跃（支持多指组合）。
 - 手机横屏可玩；竖屏时显示旋转提示。触屏按键仅控制 P1；双人合作可使用同一键盘，或各用一个手柄。
 - 手机横屏的界面字号约为 12.7px（旧版约 8.8px），触屏快捷按钮至少 36px；小屏手机的标题菜单能完整显示，设置与说明面板保持可滚动，不会把按钮挤出屏幕。
+- 字体子集覆盖当前界面与所有运行时文案；当前界面文案没有缺失字形。以后新增中文文案时，需要重新生成字体子集。
 - PWA 安装后以 standalone 模式启动，横屏方向由 manifest 指定；iOS 不支持方向锁定时会显示竖屏旋转提示。
 - 没有依赖特定系统字体，中文与英文界面使用内置 OFL 像素字体。
 
@@ -223,5 +225,5 @@ window.__CRIMSON__.debugSetGodMode(true)
 ## 许可与声明
 
 - 项目代码采用 MIT 许可（见 `LICENSE`）。
-- 字体 **Fusion Pixel 12px** 采用 SIL Open Font License 1.1，字体文件位于 `src/assets/fonts/`，许可文本见 [public/fonts/OFL.txt](public/fonts/OFL.txt)，字体来自 TakWolf/fusion-pixel-font。
+- 字体 **Fusion Pixel 12px** 采用 SIL Open Font License 1.1，字体文件位于 `src/assets/fonts/`（按界面用字做了子集化，不改变字形），许可文本见 [public/fonts/OFL.txt](public/fonts/OFL.txt)，字体来自 TakWolf/fusion-pixel-font。
 - 本作是对 8 位 / 16 位时代横版跑射游戏的原创致敬，与 Konami 无关，也不包含任何 Konami 的美术、音频或代码。
