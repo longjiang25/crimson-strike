@@ -1,0 +1,30 @@
+{
+  "name": "crimson-strike",
+  "version": "1.0.0",
+  "description": "A retro run-and-gun arcade tribute built with TypeScript and Canvas, installable as a PWA.",
+  "scripts": {
+    "test": "npm run typecheck",
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "deploy": "npm run build && gh-pages -d dist --nojekyll"
+  },
+  "keywords": [
+    "game",
+    "run-and-gun",
+    "canvas",
+    "typescript",
+    "pwa"
+  ],
+  "author": "Crimson Strike contributors",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "gh-pages": "^6.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "private": true
+}
