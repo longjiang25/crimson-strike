@@ -225,9 +225,11 @@ export class App {
   private handleAction(action: string): void {
     switch (action) {
       case 'start-1p':
+        this.requestMobileFullscreen();
         this.startRun(1);
         break;
       case 'start-2p':
+        this.requestMobileFullscreen();
         this.startRun(2);
         break;
       case 'options':
@@ -470,17 +472,45 @@ export class App {
     }
   }
 
+  /** Touch devices: use the start tap to request fullscreen while we have a user gesture. */
+  private requestMobileFullscreen(): void {
+    if (!window.matchMedia('(pointer: coarse)').matches) return;
+    if (document.fullscreenElement) return;
+    if (document.fullscreenEnabled !== true) return;
+    const root = document.documentElement;
+    if (typeof root.requestFullscreen !== 'function') return;
+    root
+      .requestFullscreen()
+      .then(() => {
+        try {
+          const orientation = screen.orientation as ScreenOrientation & {
+            lock?: (orientation: 'landscape') => Promise<void>;
+          };
+          const lockResult = orientation.lock?.('landscape');
+          if (lockResult) void lockResult.catch(() => undefined);
+        } catch {
+          // Some browsers block orientation locking; the in-game rotate hint still applies.
+        }
+      })
+      .catch(() => {
+        // Browsers without fullscreen (notably iPhone Safari) keep playing in-page.
+      });
+  }
+
   /** Hides browser-only controls when the game is installed as an app or lacks the API. */
   private syncPwaUi(): void {
     const fullscreenButton = byId<HTMLButtonElement>('btn-quick-fullscreen');
     const browserFs = typeof document.documentElement.requestFullscreen === 'function';
     const canFullscreen = browserFs && document.fullscreenEnabled === true;
-    fullscreenButton.hidden = !canFullscreen;
+    const displayFullscreen = window.matchMedia('(display-mode: fullscreen)').matches;
+    fullscreenButton.hidden = !canFullscreen || displayFullscreen;
 
     const nav = navigator as Navigator & { standalone?: boolean };
-    const standalone =
-      window.matchMedia('(display-mode: standalone)').matches || nav.standalone === true;
-    this.shell.classList.toggle('pwa-standalone', standalone);
+    const installed =
+      displayFullscreen ||
+      window.matchMedia('(display-mode: standalone)').matches ||
+      nav.standalone === true;
+    this.shell.classList.toggle('pwa-standalone', installed);
   }
 
   private showToast(message: string): void {
