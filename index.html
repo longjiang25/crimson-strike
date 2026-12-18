@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b0a" />
+    <meta name="description" content="赤焰突击 CRIMSON STRIKE —— 一款十六位街机风的魂斗罗式双人横版射击游戏。" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="赤焰突击" />
+    <title>赤焰突击 · CRIMSON STRIKE</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <script type="module" crossorigin src="/crimson-strike/assets/index-Bf_xt0HO.js"></script>
+    <link rel="stylesheet" crossorigin href="/crimson-strike/assets/index-B7PoKqIF.css">
+  <link rel="manifest" href="/crimson-strike/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/crimson-strike/registerSW.js"></script></head>
+  <body>
+    <div id="app">
+      <div id="shell" class="shell crt-on" data-mode="title">
+        <canvas id="game" width="384" height="216" aria-label="赤焰突击游戏画面"></canvas>
+        <div class="crt" aria-hidden="true"></div>
+        <div class="screen-frame" aria-hidden="true"></div>
+
+        <!-- ============ 标题画面 ============ -->
+        <section class="screen title-screen active" id="screen-title" aria-label="主菜单">
+          <div class="title-wash" aria-hidden="true"></div>
+          <header class="title-head">
+            <span class="op-tag"><i></i>OPERATION CRIMSON</span>
+            <span class="title-coin">INSERT COIN <b>1</b></span>
+          </header>
+
+          <div class="title-layout">
+            <div class="title-copy">
+              <div class="eyebrow"><span>ARCADE RUN &amp; GUN</span><i></i><span>16-BIT TRIBUTE</span></div>
+              <h1 class="logo" aria-label="赤焰突击 CRIMSON STRIKE">
+                <span class="logo-cn" data-text="赤焰突击">赤焰突击</span>
+                <span class="logo-en">CRIMSON STRIKE</span>
+              </h1>
+              <p class="tagline">魂斗罗式 · 双人协作 · 八向枪战</p>
+              <p class="title-blurb">黄昏的丛林，钢铁的要塞。<br />两名战士，一场没有援军的突击。</p>
+            </div>
+
+            <nav class="title-menu" aria-label="主菜单">
+              <div class="menu-label"><span>MISSION SELECT</span><i></i></div>
+              <button class="menu-item" data-action="start-1p" type="button">
+                <span class="idx">01</span>
+                <span class="label">单人任务<small>SOLO MISSION</small></span>
+                <span class="arrow" aria-hidden="true">▶</span>
+              </button>
+              <button class="menu-item" data-action="start-2p" type="button">
+                <span class="idx">02</span>
+                <span class="label">双人协作<small>CO-OP ASSAULT</small></span>
+                <span class="arrow" aria-hidden="true">▶</span>
+              </button>
+              <button class="menu-item" data-action="options" type="button">
+                <span class="idx">03</span>
+                <span class="label">作战设置<small>SETTINGS</small></span>
+                <span class="arrow" aria-hidden="true">▶</span>
+              </button>
+              <button class="menu-item" data-action="howto" type="button">
+                <span class="idx">04</span>
+                <span class="label">操作说明<small>FIELD MANUAL</small></span>
+                <span class="arrow" aria-hidden="true">▶</span>
+              </button>
+              <button class="menu-item" data-action="scores" type="button">
+                <span class="idx">05</span>
+                <span class="label">最高战绩<small>HIGH SCORES</small></span>
+                <span class="arrow" aria-hidden="true">▶</span>
+              </button>
+            </nav>
+          </div>
+
+          <footer class="title-footer">
+            <div class="title-keys">
+              <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+              <span><kbd>Enter</kbd> 确认</span>
+              <span><kbd>M</kbd> 静音</span>
+              <span><kbd>F</kbd> 全屏</span>
+            </div>
+            <div class="title-install-hint">添加到主屏幕可离线游玩</div>
+            <div class="title-record">HIGH SCORE <b id="title-best">000000</b></div>
+          </footer>
+        </section>
+
+        <!-- ============ 设置 ============ -->
+        <section class="screen modal-screen" id="screen-options" aria-label="作战设置">
+          <div class="panel options-panel">
+            <header class="panel-head">
+              <div>
+                <div class="panel-kicker">CONFIGURATION / 01</div>
+                <h2>作战设置</h2>
+              </div>
+              <div class="panel-mark" aria-hidden="true">SET</div>
+            </header>
+
+            <div class="settings-grid">
+              <div class="setting-block setting-difficulty">
+                <div class="setting-label">作战难度 <small>DIFFICULTY</small></div>
+                <div class="segmented" role="radiogroup" aria-label="作战难度">
+                  <button type="button" data-difficulty="easy" role="radio" aria-checked="false">新兵<small>5 命 · 慢速弹幕</small></button>
+                  <button type="button" data-difficulty="normal" role="radio" aria-checked="true">老兵<small>3 命 · 标准强度</small></button>
+                  <button type="button" data-difficulty="hard" role="radio" aria-checked="false">地狱<small>2 命 · 弹如雨下</small></button>
+                </div>
+                <p class="setting-note" id="difficulty-note">标准街机体验。死亡会丢失当前武器，续关从检查点开始。</p>
+              </div>
+
+              <div class="setting-row">
+                <label for="opt-music">音乐音量 <small>MUSIC</small></label>
+                <div class="range-wrap">
+                  <input id="opt-music" type="range" min="0" max="100" step="5" value="55" />
+                  <output id="opt-music-val" for="opt-music">55</output>
+                </div>
+              </div>
+              <div class="setting-row">
+                <label for="opt-sfx">音效音量 <small>SFX</small></label>
+                <div class="range-wrap">
+                  <input id="opt-sfx" type="range" min="0" max="100" step="5" value="80" />
+                  <output id="opt-sfx-val" for="opt-sfx">80</output>
+                </div>
+              </div>
+
+              <div class="setting-row toggle-row">
+                <div>
+                  <div class="setting-label">屏幕震动 <small>SCREEN SHAKE</small></div>
+                  <div class="setting-sub">爆炸与重击时的镜头反馈</div>
+                </div>
+                <button type="button" class="toggle" id="opt-shake" role="switch" aria-checked="true"><i></i><span>ON</span></button>
+              </div>
+              <div class="setting-row toggle-row">
+                <div>
+                  <div class="setting-label">CRT 扫描线 <small>CRT FILTER</small></div>
+                  <div class="setting-sub">街机显像管的扫描线与暗角</div>
+                </div>
+                <button type="button" class="toggle" id="opt-crt" role="switch" aria-checked="true"><i></i><span>ON</span></button>
+              </div>
+              <div class="setting-row toggle-row">
+                <div>
+                  <div class="setting-label">触屏按键 <small>TOUCH PAD</small></div>
+                  <div class="setting-sub">在游戏中显示虚拟方向键与射击键</div>
+                </div>
+                <button type="button" class="toggle" id="opt-touch" role="switch" aria-checked="false"><i></i><span>OFF</span></button>
+              </div>
+            </div>
+
+            <footer class="panel-actions">
+              <button type="button" class="btn btn-primary" data-action="back"><span>返回</span><small>ESC</small></button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ============ 操作说明 ============ -->
+        <section class="screen modal-screen" id="screen-howto" aria-label="操作说明">
+          <div class="panel manual-panel">
+            <header class="panel-head">
+              <div>
+                <div class="panel-kicker">FIELD MANUAL / 02</div>
+                <h2>操作说明</h2>
+              </div>
+              <div class="panel-mark" aria-hidden="true">MAN</div>
+            </header>
+
+            <div class="manual-grid">
+              <div class="manual-col">
+                <div class="manual-title"><span>P1</span>一号战士</div>
+                <ul class="key-list">
+                  <li><span>移动 / 瞄准</span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></li>
+                  <li><span>射击</span><kbd>J</kbd> <em>或</em> <kbd>Z</kbd></li>
+                  <li><span>跳跃</span><kbd>K</kbd> <em>或</em> <kbd>X</kbd></li>
+                  <li><span>下平台</span><kbd>S</kbd> + <kbd>K</kbd></li>
+                  <li><span>暂停</span><kbd>Esc</kbd> / <kbd>P</kbd></li>
+                </ul>
+                <p class="manual-tip">单人模式下也可以用<b>方向键</b> + <kbd>Z</kbd> / <kbd>X</kbd>。</p>
+              </div>
+              <div class="manual-col">
+                <div class="manual-title"><span>P2</span>二号战士</div>
+                <ul class="key-list">
+                  <li><span>移动 / 瞄准</span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></li>
+                  <li><span>射击</span><kbd>,</kbd> <em>或</em> <kbd>小键盘 1</kbd></li>
+                  <li><span>跳跃</span><kbd>.</kbd> <em>或</em> <kbd>小键盘 2</kbd></li>
+                  <li><span>下平台</span><kbd>↓</kbd> + <kbd>.</kbd></li>
+                  <li><span>暂停</span><kbd>Esc</kbd> / <kbd>P</kbd></li>
+                </ul>
+                <p class="manual-tip">手柄：1 号手柄控制 P1，2 号控制 P2；<b>A</b> 跳、<b>X</b> 射击、<b>Start</b> 暂停。</p>
+              </div>
+              <div class="manual-col manual-wide">
+                <div class="manual-title"><span>8-WAY</span>八向枪法</div>
+                <div class="aim-diagram" aria-hidden="true">
+                  <div class="aim-figure"></div>
+                  <span class="aim-n n">↖</span><span class="aim-n ne">↑</span><span class="aim-n nw">↗</span>
+                  <span class="aim-n w">←</span><span class="aim-n e">→</span>
+                  <span class="aim-n sw">↙</span><span class="aim-n s">↓</span><span class="aim-n se">↘</span>
+                </div>
+                <ul class="manual-notes">
+                  <li>站立按住<b>上</b>抬头射击，<b>上</b>加左右斜上射击。</li>
+                  <li>地面按住<b>下</b>卧倒射击；空中可向下或斜下射击。</li>
+                  <li><b>下 + 跳</b> 可以从单向平台落下；坠入深水或熔炉会牺牲。</li>
+                  <li>被击中<b>一枪即倒</b>并失去当前武器；生命耗尽后可从检查点续关。</li>
+                </ul>
+              </div>
+              <div class="manual-col manual-wide weapon-col">
+                <div class="manual-title"><span>ARMORY</span>武器库</div>
+                <div class="weapon-row">
+                  <span class="weapon-chip n"><b>N</b>标准步枪</span>
+                  <span class="weapon-chip s"><b>S</b>散弹 · 五向覆盖</span>
+                  <span class="weapon-chip m"><b>M</b>机枪 · 高速连射</span>
+                  <span class="weapon-chip l"><b>L</b>激光 · 贯穿装甲</span>
+                  <span class="weapon-chip f"><b>F</b>火焰 · 爆破溅射</span>
+                </div>
+                <p class="manual-tip">击落闪烁的飞行补给舱，或打碎补给箱，可以取得武器与额外生命。</p>
+              </div>
+            </div>
+
+            <footer class="panel-actions">
+              <button type="button" class="btn btn-primary" data-action="back"><span>返回</span><small>ESC</small></button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ============ 最高战绩 ============ -->
+        <section class="screen modal-screen" id="screen-scores" aria-label="最高战绩">
+          <div class="panel scores-panel">
+            <header class="panel-head">
+              <div>
+                <div class="panel-kicker">HALL OF HONOR / 03</div>
+                <h2>最高战绩</h2>
+              </div>
+              <div class="panel-mark" aria-hidden="true">TOP</div>
+            </header>
+            <div class="score-table-wrap">
+              <table class="score-table">
+                <thead>
+                  <tr><th>#</th><th>得分</th><th>到达</th><th>模式</th><th>难度</th><th>日期</th></tr>
+                </thead>
+                <tbody id="scores-body"></tbody>
+              </table>
+              <div class="score-empty" id="scores-empty">暂无作战记录。<br />去把名字留在街机的传说里吧。</div>
+            </div>
+            <footer class="panel-actions">
+              <button type="button" class="btn btn-primary" data-action="back"><span>返回</span><small>ESC</small></button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ============ 关卡开场 ============ -->
+        <section class="screen intro-screen" id="screen-intro" aria-label="关卡开场">
+          <div class="intro-card">
+            <div class="intro-kicker" id="intro-kicker">MISSION 01</div>
+            <div class="intro-stage" id="intro-stage">STAGE 1</div>
+            <h2 id="intro-title">丛林黎明</h2>
+            <p id="intro-desc">敌军的据点藏在雨林深处。突破封锁，找到通往要塞的路。</p>
+            <div class="intro-ribbon"><span id="intro-hint">JUNGLE DAWN</span><i></i></div>
+            <div class="intro-skip"><kbd>Enter</kbd> 跳过</div>
+          </div>
+        </section>
+
+        <!-- ============ 暂停 ============ -->
+        <section class="screen modal-screen" id="screen-paused" aria-label="暂停菜单">
+          <div class="panel pause-panel">
+            <header class="panel-head">
+              <div>
+                <div class="panel-kicker">PAUSED / SIGNAL HOLD</div>
+                <h2>暂停</h2>
+              </div>
+              <div class="panel-mark" aria-hidden="true">II</div>
+            </header>
+            <div class="pause-menu">
+              <button type="button" class="menu-item" data-action="resume"><span class="idx">01</span><span class="label">继续作战<small>RESUME</small></span><span class="arrow" aria-hidden="true">▶</span></button>
+              <button type="button" class="menu-item" data-action="restart-checkpoint"><span class="idx">02</span><span class="label">从检查点重来<small>RETRY CHECKPOINT</small></span><span class="arrow" aria-hidden="true">▶</span></button>
+              <button type="button" class="menu-item" data-action="options"><span class="idx">03</span><span class="label">作战设置<small>SETTINGS</small></span><span class="arrow" aria-hidden="true">▶</span></button>
+              <button type="button" class="menu-item" data-action="howto"><span class="idx">04</span><span class="label">操作说明<small>FIELD MANUAL</small></span><span class="arrow" aria-hidden="true">▶</span></button>
+              <button type="button" class="menu-item" data-action="quit-run"><span class="idx">05</span><span class="label">放弃任务<small>ABORT TO TITLE</small></span><span class="arrow" aria-hidden="true">▶</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 关卡结算 ============ -->
+        <section class="screen modal-screen" id="screen-stageclear" aria-label="关卡结算">
+          <div class="panel result-panel">
+            <div class="result-kicker">MISSION COMPLETE</div>
+            <h2 id="clear-title">STAGE CLEAR</h2>
+            <div class="result-score"><span>当前总分</span><strong id="clear-score">000000</strong></div>
+            <div class="result-grid">
+              <div><span>用时</span><b id="clear-time">00:00</b></div>
+              <div><span>击破</span><b id="clear-kills">0</b></div>
+              <div><span>通关奖励</span><b id="clear-bonus">每人 +5000</b></div>
+            </div>
+            <p class="result-line" id="clear-line">敌军防线已被撕开一道口子。</p>
+            <footer class="panel-actions">
+              <button type="button" class="btn btn-primary" id="btn-next-stage"><span>继续</span><small>ENTER</small></button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ============ 续关 ============ -->
+        <section class="screen modal-screen" id="screen-continue" aria-label="续关">
+          <div class="panel continue-panel">
+            <div class="result-kicker danger">SIGNAL LOST</div>
+            <h2>战斗不能继续</h2>
+            <p>全体队员失去战斗能力。<br />是否从最近的检查点重新投入战斗？</p>
+            <div class="continue-count"><span>CONTINUE?</span><strong id="continue-count">9</strong></div>
+            <footer class="panel-actions">
+              <button type="button" class="btn btn-primary" id="btn-continue"><span>继续作战</span><small>ENTER</small></button>
+              <button type="button" class="btn" id="btn-surrender"><span>放弃</span><small>ESC</small></button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ============ 游戏结束 ============ -->
+        <section class="screen modal-screen" id="screen-gameover" aria-label="游戏结束">
+          <div class="panel result-panel">
+            <div class="result-kicker danger">GAME OVER</div>
+            <h2>任务失败</h2>
+            <div class="result-score"><span>最终得分</span><strong id="over-score">000000</strong></div>
+            <div class="result-grid">
+              <div><span>到达</span><b id="over-stage">STAGE 1</b></div>
+              <div><span>击破</span><b id="over-kills">0</b></div>
+              <div><span>用时</span><b id="over-time">00:00</b></div>
+            </div>
+            <p class="result-line" id="over-record">记录已写入作战档案。</p>
+            <footer class="panel-actions">
+              <button type="button" class="btn btn-primary" id="btn-gameover-retry"><span>再次出击</span><small>ENTER</small></button>
+              <button type="button" class="btn" id="btn-gameover-title"><span>返回标题</span><small>ESC</small></button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ============ 通关 ============ -->
+        <section class="screen victory-screen" id="screen-victory" aria-label="通关">
+          <div class="victory-panel">
+            <div class="victory-kicker">MISSION COMPLETE</div>
+            <h2 class="victory-title">黎明重临</h2>
+            <p class="victory-story">熔炉的轰鸣终于停下。<br />要塞的阴影从山脊上退去，第一束光落在雨后泥泞的丛林里。<br />没有人知道这场战斗会被记住多久——但今天，路通了。</p>
+            <div class="victory-stats">
+              <div><span>最终得分</span><b id="victory-score">000000</b></div>
+              <div><span>作战用时</span><b id="victory-time">00:00</b></div>
+              <div><span>击破目标</span><b id="victory-kills">0</b></div>
+              <div><span>续关次数</span><b id="victory-continues">0</b></div>
+            </div>
+            <div class="victory-record" id="victory-record">NEW RECORD</div>
+            <footer class="victory-actions">
+              <button type="button" class="btn btn-primary" id="btn-victory-again"><span>再次出击</span><small>ENTER</small></button>
+              <button type="button" class="btn" id="btn-victory-title"><span>返回标题</span><small>ESC</small></button>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ============ 游戏内快捷按钮 ============ -->
+        <div class="quick-ui" id="quick-ui">
+          <button type="button" id="btn-quick-pause" class="icon-btn" title="暂停 (Esc)" aria-label="暂停">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>
+          </button>
+          <button type="button" id="btn-quick-mute" class="icon-btn" title="静音 (M)" aria-label="静音">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path class="wave" d="M10.5 5.2c1.2 1.5 1.2 4.1 0 5.6M12.6 3.4c2.2 2.6 2.2 6.6 0 9.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path class="mute-slash" d="M2 2l12 12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+          <button type="button" id="btn-quick-fullscreen" class="icon-btn" title="全屏 (F)" aria-label="全屏">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v2H4v3H2zM14 2v5h-2V4h-3V2zM2 14v-5h2v3h3v2zM14 14h-5v-2h3v-3h2z"/></svg>
+          </button>
+        </div>
+
+        <!-- ============ 触屏控制 ============ -->
+        <div class="touch-ui" id="touch-ui" aria-label="触屏控制">
+          <div class="dpad" aria-label="方向键">
+            <button type="button" class="dpad-btn up" data-touch="up" aria-label="上">▲</button>
+            <button type="button" class="dpad-btn left" data-touch="left" aria-label="左">◀</button>
+            <button type="button" class="dpad-btn right" data-touch="right" aria-label="右">▶</button>
+            <button type="button" class="dpad-btn down" data-touch="down" aria-label="下">▼</button>
+          </div>
+          <div class="touch-actions">
+            <button type="button" class="touch-btn jump" data-touch="jump" aria-label="跳跃">跳<small>JUMP</small></button>
+            <button type="button" class="touch-btn fire" data-touch="fire" aria-label="射击">射<small>FIRE</small></button>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+      <div class="rotate-hint" aria-hidden="true">建议横屏游玩 · ROTATE DEVICE</div>
+    </div>
+
+  </body>
+</html>
